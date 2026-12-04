@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="30張・CRR 二元樹選擇權評價，支援歐式與美式買權、賣權。">
+<title>30張｜CRR 選擇權二元樹</title>
+<style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#17243b;--muted:#61718b;--line:#dce4ef;--blue:#245fe5;--blue-light:#edf3ff;--teal:#087f83;--amber:#a45508;--shadow:0 6px 26px #233f6a08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #94b8ff;outline-offset:3px}button{transition:background .15s,box-shadow .15s}svg{display:block}button svg{width:19px;height:19px;flex:none}header{background:#14233c;color:#fff;border-bottom:4px solid #3b77ef}.topbar{max-width:1480px;padding:24px 32px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.eyebrow{font-size:13px;letter-spacing:.15em;color:#9bb5df;margin:0 0 3px}h1{font-size:27px;letter-spacing:.02em;margin:0;font-weight:700}.identity{display:flex;gap:13px;align-items:center}.identity .mark{font-size:25px;font-weight:750;letter-spacing:.06em;border:1px solid #53729d;border-radius:12px;padding:7px 17px;white-space:nowrap}.identity small{font-size:13px;color:#bbcee9;display:block}.workspace{max-width:1480px;margin:0 auto;padding:28px 32px 36px;display:grid;grid-template-columns:306px minmax(0,1fr);gap:24px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.inputs{padding:23px;position:sticky;top:20px}h2{font-size:19px;margin:0;font-weight:700}.intro{font-size:14px;color:var(--muted);margin:4px 0 21px}.input-row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin:13px 0}.input-row label{font-size:14px;font-weight:600}.input-row label span{color:var(--muted);font-size:13px;font-weight:400;display:block}.input-row input,.input-row select{width:100%;min-width:0;border:1px solid #cbd7e7;background:#fbfcfe;border-radius:8px;color:var(--ink);padding:9px 10px;line-height:1.4;font-size:16px}.input-row input{text-align:right;font-variant-numeric:tabular-nums}.input-row select{appearance:none;padding-right:27px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%2361718b' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 9px center;background-repeat:no-repeat}.helper{font-size:13px;color:var(--muted);line-height:1.65;margin:17px 0}.divider{border:0;border-top:1px solid var(--line);margin:18px 0}.actions{display:grid;gap:10px}.btn{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:9px;padding:11px 15px;font-size:15px;font-weight:650;line-height:1.4}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#174ccc;box-shadow:0 3px 12px #245fe52e}.btn-secondary{background:#fff;color:#415674;border-color:#cbd7e7}.btn-secondary:hover{background:#f2f6fc}.preset{display:block;background:none;border:none;color:var(--blue);font-size:14px;margin:13px auto 0;padding:3px 5px}.preset:hover{text-decoration:underline}.main{min-width:0}.result-strip{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:14px}.metric{padding:20px 22px;min-width:0}.metric.primary{background:#1d4fc6;color:#fff;border-color:#1d4fc6}.metric-label{font-size:14px;color:var(--muted);margin:0 0 7px}.primary .metric-label{color:#d5e3ff}.price{font-size:35px;font-weight:750;line-height:1.25;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric-value{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.5}.metric-detail{font-size:13px;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}.primary .metric-detail{color:#dce7ff}.notice{font-size:14px;min-height:45px;padding:11px 3px;color:var(--muted);margin:0}.notice.warning{color:#8e500a}.notice.error{color:#ad293d;background:#fff1f3;border:1px solid #f2b9c4;border-radius:9px;margin:12px 0;padding:12px 14px}.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:7px 0 16px}.workspace-head p{font-size:13px;color:var(--muted);margin:2px 0 0}.segmented{display:flex;background:#e8edf5;padding:4px;border-radius:9px;flex:none}.segmented button{border:0;background:none;color:#566982;padding:6px 13px;font-size:14px;border-radius:6px;white-space:nowrap}.segmented button[aria-pressed="true"]{color:#1c4fbd;background:#fff;box-shadow:0 1px 4px #243e6517}.tree-panel{margin-bottom:18px;overflow:hidden}.tree-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 21px;border-bottom:1px solid var(--line)}.tree-title{display:flex;align-items:center;gap:10px}.tree-title .mini-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:var(--blue-light);color:var(--blue)}.tree-title .mini-icon svg{height:19px;width:19px}.tree-title h3{font-size:17px;margin:0}.tree-head p{font-size:13px;color:var(--muted);margin:3px 0 0}.tree-tag{padding:3px 9px;border:1px solid #dbe4f3;border-radius:6px;color:#516985;background:#f7f9fd;font-size:13px;white-space:nowrap}.tree-scroll{overflow:auto;max-height:650px;overscroll-behavior:contain}.tree-svg{font-family:inherit;max-width:none}.tree-svg text{font-variant-numeric:tabular-nums}.tree-svg .link{stroke:#cbd7e9;stroke-width:1.2}.tree-svg .step{font-size:13px;fill:#667a98}.tree-svg .value{font-size:14px;fill:#273d61;font-weight:550}.tree-svg .node{fill:#fff;stroke:#d5dfed;stroke-width:1.1}.tree-svg .terminal{fill:#f1f7ff;stroke:#b8cdec}.tree-svg .root{fill:#eaf1ff;stroke:#7da1ee;stroke-width:1.5}.tree-svg .early{fill:#fff1df;stroke:#d89b48;stroke-width:1.4}.tree-svg .early-value{fill:#8a4a09}.legend{display:flex;gap:18px;flex-wrap:wrap;padding:11px 21px;border-top:1px solid #e9eef6;color:var(--muted);font-size:13px}.legend span{display:flex;align-items:center;gap:6px}.swatch{display:inline-block;width:11px;height:11px;border:1px solid #b8cdec;border-radius:3px;background:#f1f7ff}.swatch.orange{background:#fff1df;border-color:#d89b48}.empty{display:flex;min-height:220px;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:30px;color:#6d7e98;text-align:center}.empty svg{width:36px;height:36px;color:#a7b7d0;margin-bottom:8px}.empty strong{font-size:16px;color:#4f6383}.empty p{margin:0;font-size:14px}.table-wrap{padding:0 0 6px}table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px;font-variant-numeric:tabular-nums}caption{height:1px;width:1px;position:absolute;overflow:hidden;clip:rect(0,0,0,0)}th,td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid #e7edf5;border-right:1px solid #e7edf5;min-width:114px}thead th{position:sticky;top:0;z-index:2;background:#f3f7fd;font-weight:600;color:#536b8d}thead th:first-child,tbody th{position:sticky;left:0;min-width:98px;background:#f7f9fd;color:#657a98;text-align:left;font-weight:500;z-index:1}thead th:first-child{z-index:3}td.root-cell{background:#edf3ff;font-weight:700;color:#2455be}td.terminal-cell{background:#f1f7ff}td.early-cell{background:#fff1df;color:#8a4a09;font-weight:600}td.blank{background:#fafbfd}.model-note{padding:17px 21px;font-size:14px;color:#536986}.model-note summary{cursor:pointer;font-weight:650;color:#304b74}.model-note p{margin:12px 0 0}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin-top:13px}.formula{background:#f6f8fc;padding:9px 12px;border-radius:6px;overflow-wrap:anywhere}.footer{color:#74839b;font-size:13px;text-align:center;margin:22px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}noscript{display:block;padding:25px;background:#fff1df;color:#8a4a09;text-align:center}
+@media(min-width:1550px){.topbar,.workspace{max-width:1540px}.tree-scroll{max-height:720px}}
+@media(max-width:1000px){.workspace{grid-template-columns:270px minmax(0,1fr);padding:22px;gap:18px}.inputs{padding:18px}.input-row{grid-template-columns:1fr 110px}.metric{padding:17px 15px}.price{font-size:30px}.metric-value{font-size:21px}.topbar{padding:21px 24px}}
+@media(max-width:760px){.topbar{padding:18px 18px;gap:12px}h1{font-size:21px}.eyebrow{font-size:11px}.identity .mark{font-size:20px;padding:6px 11px}.identity small{display:none}.workspace{grid-template-columns:1fr;padding:18px 14px;gap:19px}.inputs{position:static;padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.input-row{grid-template-columns:1fr;gap:4px;margin:8px 0}.input-row label span{display:inline;margin-left:4px}.input-row input,.input-row select{text-align:left}.intro{margin-bottom:10px}.actions{grid-template-columns:1fr 1fr}.helper{margin:9px 0}.preset{margin-top:10px}.result-strip{gap:9px;grid-template-columns:1.5fr 1fr}.metric{padding:17px}.result-strip .metric:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 12px}.result-strip .metric:last-child .metric-label{grid-row:1;grid-column:1;margin:0}.result-strip .metric:last-child .metric-value{grid-row:1;grid-column:2;text-align:right;font-size:20px}.result-strip .metric:last-child .metric-detail{grid-column:1/-1;margin-top:5px}.price{font-size:31px}.workspace-head{align-items:flex-end}.workspace-head h2{font-size:18px}.segmented button{padding:6px 10px}.tree-head{padding:15px}.tree-head p{font-size:12px}.tree-title{gap:7px}.tree-title h3{font-size:16px}.tree-tag{font-size:12px;padding:3px 7px}.legend{padding:10px 15px}.formula-grid{grid-template-columns:1fr}.model-note{padding:16px}.notice{padding-top:10px}.footer{margin-top:17px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media print{body{background:#fff}.topbar{background:#fff;color:#17243b}.eyebrow,.identity small{color:#61718b}.identity .mark{border-color:#61718b}.workspace{display:block;padding:10px}.inputs{position:static;margin-bottom:14px}.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.input-row{display:block;margin:0}.actions,.preset,.segmented{display:none}.helper{margin-bottom:0}.metric.primary{background:#eef3ff;color:#17243b}.primary .metric-label,.primary .metric-detail{color:#536986}.tree-scroll{max-height:none;overflow:visible}.tree-svg{max-width:100%;height:auto}.panel{box-shadow:none;break-inside:avoid}.tree-panel{break-inside:avoid}.footer{margin:10px}}
+</style>
+</head>
+<body>
+<header><div class="topbar"><div><p class="eyebrow">OPTION PRICING LAB</p><h1>CRR 選擇權二元樹</h1></div><div class="identity"><div><small>固定收益與衍生性商品</small><small>Cox–Ross–Rubinstein Model</small></div><div class="mark" aria-label="學號後兩碼加姓氏：30張">30張</div></div></div></header>
+<noscript>請啟用瀏覽器的 JavaScript，才能使用選擇權計算功能。</noscript>
+<div class="workspace">
+<aside class="panel inputs" aria-labelledby="params-heading">
+  <h2 id="params-heading">輸入參數</h2><p class="intro">設定條件，建立價格與選擇權樹。</p>
+  <form id="pricing-form" novalidate>
+  <div class="fields">
+    <div class="input-row"><label for="spot">現貨價格 <span>Spot</span></label><input id="spot" name="Spot" type="number" value="70" min="0" step="any" required inputmode="decimal"></div>
+    <div class="input-row"><label for="strike">履約價格 <span>K</span></label><input id="strike" name="K" type="number" value="80" min="0" step="any" required inputmode="decimal"></div>
+    <div class="input-row"><label for="maturity">到期時間 <span>T・年</span></label><input id="maturity" name="T" type="number" value="1" min="0" step="any" required inputmode="decimal"></div>
+    <div class="input-row"><label for="rate">無風險利率 <span>rf・小數</span></label><input id="rate" name="rf" type="number" value="0.02" step="any" required inputmode="decimal" aria-describedby="unit-help"></div>
+    <div class="input-row"><label for="volatility">年化波動率 <span>vol・小數</span></label><input id="volatility" name="vol" type="number" value="0.2" min="0" step="any" required inputmode="decimal" aria-describedby="unit-help"></div>
+    <div class="input-row"><label for="steps">二元樹期數 <span>n</span></label><input id="steps" name="n" type="number" value="5" min="1" max="100" step="1" required inputmode="numeric" aria-describedby="steps-help"></div>
+    <div class="input-row"><label for="option-type">選擇權類型 <span>OpType</span></label><select id="option-type" name="OpType"><option value="C">C｜買權</option><option value="P" selected>P｜賣權</option></select></div>
+    <div class="input-row"><label for="exercise-type">履約方式 <span>ExType</span></label><select id="exercise-type" name="ExType"><option value="E">E｜歐式</option><option value="A" selected>A｜美式</option></select></div>
+  </div>
+  <hr class="divider">
+  <p class="helper"><span id="unit-help">利率及波動率以小數輸入，例如 2% = 0.02、20% = 0.2。</span><br><span id="steps-help">期數限 1–100；超過 12 期會使用表格。</span></p>
+  <div class="actions">
+    <button class="btn btn-primary" id="calculate-button" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h2m4 0h2"/></svg>計算選擇權</button>
+    <button class="btn btn-secondary" id="clear-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>清除樹</button>
+  </div>
+  <button class="preset" id="example-button" type="button">載入題目範例</button>
+  </form>
+</aside>
+<main class="main">
+  <section class="result-strip" aria-label="評價結果">
+    <div class="panel metric primary"><p class="metric-label" id="price-label">選擇權價值</p><div id="option-price" class="price" aria-live="polite">—</div><p class="metric-detail" id="contract-summary">等待計算</p></div>
+    <div class="panel metric"><p class="metric-label">風險中立機率 p</p><div class="metric-value" id="probability">—</div><p class="metric-detail" id="dt-detail">每期時間 Δt</p></div>
+    <div class="panel metric"><p class="metric-label">每期漲跌倍數</p><div class="metric-value" id="up-factor">—</div><p class="metric-detail" id="down-factor">上漲 u／下跌 d</p></div>
+  </section>
+  <p class="notice" id="status" role="status" aria-live="polite">正在建立範例二元樹。</p>
+  <div class="workspace-head"><div><h2>二元樹工作區</h2><p id="tree-context">由左至右，從現在推進至到期。</p></div><div class="segmented" role="group" aria-label="二元樹顯示方式"><button type="button" id="graph-view" aria-pressed="true">樹狀圖</button><button type="button" id="table-view" aria-pressed="false">表格</button></div></div>
+  <section class="panel tree-panel" aria-labelledby="stock-heading">
+    <div class="tree-head"><div><div class="tree-title"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 17 6-6 4 3 8-9M16 5h5v5"/></svg></span><h3 id="stock-heading">價格樹</h3></div><p>標的資產價格 S(t, j)</p></div><span class="tree-tag" id="stock-tag">Spot</span></div>
+    <div id="stock-tree" class="tree-scroll" tabindex="0" role="region" aria-label="價格樹，可捲動"></div>
+  </section>
+  <section class="panel tree-panel" aria-labelledby="option-heading">
+    <div class="tree-head"><div><div class="tree-title"><span class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h6m0 0 7 6m-7-6 7-3M4 18h6m0 0 7-6m-7 6 7 3"/><circle cx="19" cy="3" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="19" cy="21" r="1.5"/></svg></span><h3 id="option-heading">選擇權樹</h3></div><p>從到期給付向前遞推至現在。</p></div><span class="tree-tag" id="option-tag">Option</span></div>
+    <div id="option-tree" class="tree-scroll" tabindex="0" role="region" aria-label="選擇權樹，可捲動"></div>
+    <div class="legend"><span><i class="swatch" aria-hidden="true"></i>到期給付</span><span><i class="swatch orange" aria-hidden="true"></i>提前履約較有利（美式）</span></div>
+  </section>
+  <details class="panel model-note"><summary>模型公式與操作說明</summary><div class="formula-grid"><div class="formula">Δt = T / n</div><div class="formula">u = exp(σ√Δt)，d = 1/u</div><div class="formula">p = [exp(rf × Δt) − d] / (u − d)</div><div class="formula">續持價值 = exp(−rf × Δt) × [pV<sub>上</sub> + (1−p)V<sub>下</sub>]</div></div><p>買權到期給付為 max(S − K, 0)；賣權為 max(K − S, 0)。歐式選擇權採續持價值；美式選擇權則取「立即履約價值」與「續持價值」的較大值。</p><p>本模型假設標的不配息，利率採連續複利。價格與選擇權價值的單位相同；畫面顯示四捨五入至小數點後 5 位，計算仍使用完整精度。樹狀圖由上到下依序增加下跌次數；表格中的 j 以 1 起算，與原 VBA 相同。</p><p>「計算選擇權」執行 JavaScript 版 CRRTree()；「清除樹」執行 ClearTree()，清空兩棵樹並保留輸入參數及最近一次價值，對應原 VBA 清除 D1:M18 而保留 B9 的行為。HTML 版會清除全部期數，並完整顯示到期日給付。</p><p>需要 0 ≤ p ≤ 1，才能建立有效的風險中立評價。若不符合，可增加期數，或檢查利率與波動率是否以小數輸入。</p></details>
+  <p class="footer">30張 · CRR Binomial Option Pricing · 可離線使用</p>
+</main>
+</div>
+<script id="crr-model">
+/* CRR evaluation translated from the supplied VBA. j is zero-based internally. */
+function calculateCRR(params) {
+  const {spot, strike, maturity, rate, volatility, steps, optionType, exerciseType} = params;
+  const numeric = [spot, strike, maturity, rate, volatility, steps];
+  if (!numeric.every(Number.isFinite)) throw new Error('所有數值欄位都必須填入有效的有限數字。');
+  if (spot <= 0) throw new Error('現貨價格 Spot 必須大於 0。');
+  if (strike < 0) throw new Error('履約價格 K 不可小於 0。');
+  if (maturity <= 0) throw new Error('到期時間 T 必須大於 0。');
+  if (volatility <= 0) throw new Error('波動率 vol 必須大於 0，例如 20% 請輸入 0.2。');
+  if (!Number.isInteger(steps) || steps < 1 || steps > 100) throw new Error('期數 n 必須是 1 到 100 的整數。');
+  if (!['C', 'P'].includes(optionType) || !['A', 'E'].includes(exerciseType)) throw new Error('請選擇有效的選擇權類型與履約方式。');
+  const dt = maturity / steps;
+  const a = volatility * Math.sqrt(dt);
+  const u = Math.exp(a), d = 1 / u, growth = Math.exp(rate * dt);
+  // expm1 avoids subtracting nearly equal numbers in exp(r*dt)-exp(-a).
+  const rawP = Math.expm1(rate * dt + a) / Math.expm1(2 * a);
+  const discount = Math.exp(-rate * dt);
+  if (![dt, u, d, growth, discount, rawP].every(Number.isFinite) || dt <= 0 || d <= 0 || discount <= 0 || a <= 0 || u <= d) {
+    throw new Error('參數超出可穩定計算的範圍，請調整時間、利率、波動率或期數。');
+  }
+  if (rawP < -1e-12 || rawP > 1 + 1e-12) throw new Error('風險中立機率 p 不在 0 到 1 之間。請增加期數 n，或檢查利率與波動率。');
+  const p = Math.min(1, Math.max(0, rawP));
+  const stock = [], option = [], early = [];
+  const intrinsic = price => optionType === 'C' ? Math.max(price - strike, 0) : Math.max(strike - price, 0);
+  for (let t = 0; t <= steps; t++) {
+    stock[t] = []; option[t] = []; early[t] = [];
+    for (let j = 0; j <= t; j++) {
+      const value = spot * Math.exp(a * (t - 2 * j));
+      if (!Number.isFinite(value) || value <= 0) throw new Error('樹中價格超出數值範圍，請降低波動率、到期時間或期數。');
+      stock[t][j] = value; early[t][j] = false;
+    }
+  }
+  for (let j = 0; j <= steps; j++) option[steps][j] = intrinsic(stock[steps][j]);
+  for (let t = steps - 1; t >= 0; t--) {
+    for (let j = 0; j <= t; j++) {
+      const hold = discount * (p * option[t + 1][j] + (1 - p) * option[t + 1][j + 1]);
+      const exercise = intrinsic(stock[t][j]);
+      const value = exerciseType === 'A' ? Math.max(exercise, hold) : hold;
+      if (!Number.isFinite(value)) throw new Error('選擇權價值超出數值範圍，請調整輸入參數。');
+      option[t][j] = value;
+      early[t][j] = exerciseType === 'A' && exercise > hold + 1e-10 * Math.max(1, Math.abs(exercise), Math.abs(hold));
+    }
+  }
+  return {params: {...params}, dt, u, d, p, discount, stock, option, early, price:option[0][0]};
+}
+</script>
+<script id="crr-interface">
+'use strict';
+const $ = id => document.getElementById(id);
+const fields = ['spot', 'strike', 'maturity', 'rate', 'volatility', 'steps'];
+const example = {spot:70, strike:80, maturity:1, rate:0.02, volatility:0.2, steps:5, optionType:'P', exerciseType:'A'};
+let lastResult = null, view = 'graph', treesVisible = false, dirty = false, lastFailed = false;
+const f5 = value => {
+  const v = Math.abs(value) < 5e-12 ? 0 : value;
+  return Math.abs(v) >= 1e9 || (Math.abs(v) > 0 && Math.abs(v) < 1e-5) ? v.toExponential(5) : v.toFixed(5);
+};
+const compact = value => Number(value.toPrecision(7)).toString();
+function setStatus(message, kind) {
+  const status = $('status'); status.textContent = message; status.className = 'notice' + (kind ? ' ' + kind : '');
+  status.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+}
+function readParams() {
+  const params = {};
+  for (const id of fields) {
+    if ($(id).value.trim() === '' || $(id).validity.badInput) {
+      $(id).focus(); throw new Error('請填妥所有數值欄位，再計算選擇權。');
+    }
+    params[id] = Number($(id).value);
+  }
+  params.optionType = $('option-type').value;
+  params.exerciseType = $('exercise-type').value;
+  return params;
+}
+function CRRTree() {
+  try {
+    const result = calculateCRR(readParams());
+    lastResult = result; treesVisible = true; dirty = false; lastFailed = false;
+    const params = result.params;
+    $('price-label').textContent = '選擇權價值';
+    $('option-price').textContent = f5(result.price);
+    $('contract-summary').textContent = (params.exerciseType === 'A' ? '美式' : '歐式') + (params.optionType === 'C' ? '買權 Call' : '賣權 Put') + ' · n = ' + params.steps;
+    $('probability').textContent = (result.p * 100).toFixed(4) + '%';
+    $('dt-detail').textContent = 'Δt = ' + compact(result.dt) + ' 年';
+    $('up-factor').textContent = 'u ' + f5(result.u);
+    $('down-factor').textContent = '下跌倍數 d = ' + f5(result.d);
+    $('stock-tag').textContent = 'S₀ = ' + compact(params.spot);
+    $('option-tag').textContent = (params.exerciseType === 'A' ? '美式 ' : '歐式 ') + params.optionType;
+    renderTrees();
+    setStatus('計算完成。' + (params.steps > 12 ? '期數超過 12，已使用完整表格顯示。' : '節點數值保留小數點後 5 位；可切換表格檢視。'));
+    return result;
+  } catch (error) {
+    lastFailed = true;
+    $('price-label').textContent = lastResult ? '上一筆選擇權價值' : '選擇權價值';
+    setStatus(error.message + (lastResult ? ' 下方保留上一筆成功結果。' : ''), 'error');
+    return null;
+  }
+}
+function ClearTree() {
+  treesVisible = false;
+  $('stock-tree').innerHTML = emptyTree();
+  $('option-tree').innerHTML = emptyTree();
+  $('tree-context').textContent = '樹狀圖已清除，按「計算選擇權」重新建立。';
+  if (lastResult) $('price-label').textContent = '上一筆選擇權價值';
+  setStatus('已清除兩棵樹；輸入參數及最近一次選擇權價值保留。');
+}
+function emptyTree() {
+  return '<div class="empty"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 16h8m0 0 9-9m-9 9 9 9"/><circle cx="5" cy="16" r="3"/><circle cx="25" cy="6" r="3"/><circle cx="25" cy="26" r="3"/></svg><strong>尚未顯示二元樹</strong><p>按「計算選擇權」建立完整的樹。</p></div>';
+}
+function renderTrees() {
+  $('graph-view').setAttribute('aria-pressed', String(view === 'graph'));
+  $('table-view').setAttribute('aria-pressed', String(view === 'table'));
+  if (!treesVisible || !lastResult) return;
+  const r = lastResult, n = r.params.steps;
+  const isTable = view === 'table' || n > 12;
+  if (n > 12) {
+    $('graph-view').setAttribute('aria-pressed', 'false');
+    $('table-view').setAttribute('aria-pressed', 'true');
+  }
+  $('tree-context').textContent = 'T = ' + compact(r.params.maturity) + ' 年 · n = ' + n + ' · ' + (isTable ? '欄為期數 t，列為節點 j。' : '由左至右推進；上支上漲、下支下跌。');
+  $('stock-tree').innerHTML = isTable ? treeTable(r.stock, false, r) : treeSVG(r.stock, false, r);
+  $('option-tree').innerHTML = isTable ? treeTable(r.option, true, r) : treeSVG(r.option, true, r);
+  $('stock-tree').scrollLeft = 0; $('option-tree').scrollLeft = 0;
+}
+function treeSVG(values, isOption, result) {
+  const n = result.params.steps, col = 136, row = 45, left = 72, top = 58;
+  const width = (n + 1) * col + 8, height = Math.max(208, (n + 1) * row + 68);
+  const mid = 44 + (height - 44) / 2;
+  const x = t => left + col * t, y = (t, j) => mid + (2 * j - t) * row / 2;
+  const name = isOption ? 'option' : 'stock';
+  let svg = '<svg class="tree-svg" xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-labelledby="' + name + '-svg-title ' + name + '-svg-desc"><title id="' + name + '-svg-title">' + (isOption ? '選擇權樹' : '標的價格樹') + '</title><desc id="' + name + '-svg-desc">共 ' + n + ' 期，根節點 ' + f5(values[0][0]) + '。每個節點可由上支上漲或下支下跌。切換表格可逐格讀取數值。</desc>';
+  for (let t = 0; t <= n; t++) svg += '<text class="step" x="' + x(t) + '" y="26" text-anchor="middle">' + (t === n ? 't = ' + t + '（到期）' : 't = ' + t) + '</text>';
+  for (let t = 0; t < n; t++) for (let j = 0; j <= t; j++) for (const nextJ of [j, j + 1]) {
+    svg += '<line class="link" x1="' + x(t) + '" y1="' + y(t,j) + '" x2="' + x(t+1) + '" y2="' + y(t+1,nextJ) + '"/>';
+  }
+  for (let t = 0; t <= n; t++) for (let j = 0; j <= t; j++) {
+    const early = isOption && result.early[t][j], label = f5(values[t][j]);
+    const classes = 'node' + (t === 0 ? ' root' : '') + (t === n ? ' terminal' : '') + (early ? ' early' : '');
+    const desc = 't=' + t + '，j=' + (j + 1) + '，' + (isOption ? '選擇權價值 ' : '標的價格 ') + values[t][j].toPrecision(12) + (early ? '，提前履約較有利' : t === n && isOption ? '，到期給付' : '');
+    svg += '<g><title>' + desc + '</title><rect class="' + classes + '" x="' + (x(t)-57) + '" y="' + (y(t,j)-15) + '" width="114" height="30" rx="7"/><text class="value' + (early ? ' early-value' : '') + '" x="' + x(t) + '" y="' + (y(t,j)+5) + '" text-anchor="middle">' + label + '</text></g>';
+  }
+  return svg + '</svg>';
+}
+function treeTable(values, isOption, result) {
+  const n = result.params.steps;
+  let html = '<div class="table-wrap"><table><caption>' + (isOption ? '選擇權樹' : '價格樹') + '，欄為期數 t，列為節點 j，j 與 VBA 相同從 1 起算。</caption><thead><tr><th scope="col">節點 j</th>';
+  for (let t = 0; t <= n; t++) html += '<th scope="col">t = ' + t + (t === n ? '（到期）' : '') + '</th>';
+  html += '</tr></thead><tbody>';
+  for (let j = 0; j <= n; j++) {
+    html += '<tr><th scope="row">j = ' + (j + 1) + '</th>';
+    for (let t = 0; t <= n; t++) {
+      if (j > t) { html += '<td class="blank"></td>'; continue; }
+      const early = isOption && result.early[t][j];
+      const classes = (t === 0 ? 'root-cell ' : '') + (t === n ? 'terminal-cell ' : '') + (early ? 'early-cell' : '');
+      html += '<td class="' + classes + '" title="' + values[t][j].toPrecision(12) + (early ? '；提前履約較有利' : '') + '">' + f5(values[t][j]) + (early ? '<span class="sr-only">（提前履約較有利）</span>' : '') + '</td>';
+    }
+    html += '</tr>';
+  }
+  return html + '</tbody></table></div>';
+}
+function switchView(next) {
+  if (next === 'graph' && treesVisible && lastResult && lastResult.params.steps > 12) {
+    if (!dirty && !lastFailed) setStatus('期數超過 12，使用完整表格顯示；如需樹狀圖，請將 n 設為 12 以下並重新計算。', 'warning');
+    return;
+  }
+  view = next; renderTrees();
+}
+$('pricing-form').addEventListener('submit', event => { event.preventDefault(); CRRTree(); });
+$('clear-button').addEventListener('click', ClearTree);
+$('example-button').addEventListener('click', () => {
+  for (const id of fields) $(id).value = example[id];
+  $('option-type').value = example.optionType; $('exercise-type').value = example.exerciseType;
+  CRRTree();
+});
+$('graph-view').addEventListener('click', () => switchView('graph'));
+$('table-view').addEventListener('click', () => switchView('table'));
+for (const id of fields.concat(['option-type', 'exercise-type'])) $(id).addEventListener('input', () => {
+  dirty = true;
+  if (lastResult) $('price-label').textContent = '上一筆選擇權價值';
+  setStatus('參數已變更，請按「計算選擇權」更新結果。' + (lastResult ? ' 目前顯示上一筆成功結果。' : ''), 'warning');
+});
+window.CRRTree = CRRTree;
+window.ClearTree = ClearTree;
+CRRTree();
+</script>
+</body>
+</html>
